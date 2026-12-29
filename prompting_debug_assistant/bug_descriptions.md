@@ -17,3 +17,8 @@
 **Intended Behavior**: Compute and return the sum of all elements in a list of integers.
 **Issue Type**: Off-by-one / loop logic issue.
 **Notes**: The loop uses `range(len(numbers) + 1)` instead of `range(len(numbers))`, causing an `IndexError` when attempting to access `numbers[len(numbers)]`.
+
+## Bug 5 - bug5.js
+**Intended Behavior**: Find and return the largest number in an array.
+**Issue Type**: Off-by-one / loop logic issue.
+**Notes**: The loop uses `i <= numbers.length` instead of `i < numbers.length`, accessing `undefined` on the last iteration.
