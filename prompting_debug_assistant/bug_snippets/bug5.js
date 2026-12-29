@@ -20,3 +20,4 @@ console.log("Temperatures:", temperatures);
 console.log("Max temperature:", findMax(temperatures));
 console.log("Prices:", prices);
 console.log("Max price:", findMax(prices));
+
