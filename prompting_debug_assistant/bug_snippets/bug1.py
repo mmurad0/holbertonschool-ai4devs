@@ -14,3 +14,4 @@ empty_scores = []
 print("More scores average:", calculate_average(more_scores))
 print("Empty scores average:", calculate_average(empty_scores))
 print("Total number of scores:", len(scores))
+
