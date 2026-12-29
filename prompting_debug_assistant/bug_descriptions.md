@@ -22,3 +22,8 @@
 **Intended Behavior**: Find and return the largest number in an array.
 **Issue Type**: Off-by-one / loop logic issue.
 **Notes**: The loop uses `i <= numbers.length` instead of `i < numbers.length`, accessing `undefined` on the last iteration.
+
+## Bug 6 - bug6.c
+**Intended Behavior**: Calculate and print the sum of a 5-element integer array.
+**Issue Type**: Off-by-one / out-of-bounds array access.
+**Notes**: The loop uses `i <= 5` instead of `i < 5`, reading past the end of `numbers[5]` (undefined behavior).
