@@ -15,3 +15,4 @@ print("Other values:", other_values)
 print("Other values sum:", sum_of_list(other_values))
 print("First value:", values[0])
 print("Last value:", values[-1])
+
