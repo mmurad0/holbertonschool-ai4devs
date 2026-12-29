@@ -16,3 +16,4 @@ print("Total users:", len(user_database))
 print("User 101 name:", user_database[101]["name"])
 print("User 102 name:", user_database[102]["name"])
 print("User 103 name:", user_database[103]["name"])
+
