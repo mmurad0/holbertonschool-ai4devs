@@ -2,8 +2,8 @@ def calculate_average(numbers):
     total = 0
     if len(numbers) == 0
         return 0
-    for num in numbers:
-        total += num
+    for i in range(len(numbers) - 1):  
+        total += numbers[i]
     average = total / len(numbers)
     return round(average, 2)
 
