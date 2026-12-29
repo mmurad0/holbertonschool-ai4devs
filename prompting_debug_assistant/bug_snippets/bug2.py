@@ -16,3 +16,4 @@ empty_list = []
 print("Sum of extra scores:", sum_number(extra_scores))
 print("Sum of empty list:", sum_number(empty_list))
 print("First score value:", score[0])
+
