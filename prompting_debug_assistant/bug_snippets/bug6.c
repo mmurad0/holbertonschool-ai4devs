@@ -21,3 +21,4 @@ int main(void)
     printf("Last element: %d\n", numbers[4]);
     return (0);
 }
+
