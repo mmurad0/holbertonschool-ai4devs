@@ -1,0 +1,8 @@
+def sum_of_list(numbers):
+    total = 0
+    for i in range(len(numbers) + 1):
+        total += numbers[i]
+    return total
+
+values = [10, 20, 30, 40, 50]
+print("Total sum:", sum_of_list(values))
