@@ -1,29 +1,24 @@
-## Bug 1 - bug1.py
-**Intended Behavior**: Calculate and return the average of a list of numbers, rounded to two decimal places. Return `0` if the list is empty.
+## Bug 1 – bug1.py
+**Intended Behavior**: Read a list of student score dictionaries, assign each student a letter grade (A–F), and return a dictionary mapping student names to letter grades.
 **Issue Type**: Syntax error.
-**Notes**: Missing a colon (`:`) at the end of the `if len(numbers) == 0` statement, causing Python to fail before execution.
+**Notes**: Missing colon (`:`) at the end of the `for student in students` statement prevents Python from parsing and running the file.
 
-## Bug 2 - bug2.py
-**Intended Behavior**: Calculate and return the sum of all numbers in a list.
-**Issue Type**: Logical error.
-**Notes**: The `return total` statement is indented inside the `for` loop, so the function stops and returns after adding only the first number (`58`) instead of the full sum (`110`).
+## Bug 2 – bug2.py
+**Intended Behavior**: Return the last `n` items of a list while preserving their original order (returning the full list if `n >= len(items)` and an empty list if `n <= 0`).
+**Issue Type**: Off-by-one / loop logic issue.
+**Notes**: `range(start_index, len(items) - 1)` stops one element early and always drops the final element of the list, failing for every positive `n` including `n == len(items)`.
 
-## Bug 3 - bug3.py
-**Intended Behavior**: Look up a user by ID in a dictionary and return their email address in lowercase.
+## Bug 3 – bug3.py
+**Intended Behavior**: Compute the average of numeric scores while skipping `None` values, returning `0.0` if no valid scores remain.
 **Issue Type**: Runtime exception.
-**Notes**: Raises an `AttributeError` when `email` is `None` (calling `.lower()` on `None`) and a `KeyError` when `user_id` does not exist in `user_database`.
+**Notes**: When all entries are `None` (or the input list is empty), `count` is `0`, so `total / count` raises a `ZeroDivisionError`.
 
-## Bug 4 - bug4.py
-**Intended Behavior**: Compute and return the sum of all elements in a list of integers.
-**Issue Type**: Off-by-one / loop logic issue.
-**Notes**: The loop uses `range(len(numbers) + 1)` instead of `range(len(numbers))`, causing an `IndexError` when attempting to access `numbers[len(numbers)]`.
+## Bug 4 – bug4.js
+**Intended Behavior**: Calculate the final shopping cart total by computing the item subtotal, subtracting the percentage discount, and applying sales tax to the discounted subtotal.
+**Issue Type**: Logical error.
+**Notes**: `discountedTotal` adds `discountAmount` instead of subtracting it (`subtotal + discountAmount`), inflating both the subtotal and the tax calculation (`95.04` instead of `77.76`).
 
-## Bug 5 - bug5.js
-**Intended Behavior**: Find and return the largest number in an array.
-**Issue Type**: Off-by-one / loop logic issue.
-**Notes**: The loop uses `i <= numbers.length` instead of `i < numbers.length`, accessing `undefined` on the last iteration.
-
-## Bug 6 - bug6.c
-**Intended Behavior**: Calculate and print the sum of a 5-element integer array.
-**Issue Type**: Off-by-one / out-of-bounds array access.
-**Notes**: The loop uses `i <= 5` instead of `i < 5`, reading past the end of `numbers[5]` (undefined behavior).
+## Bug 5 – bug5.c
+**Intended Behavior**: Compute and print the exact floating-point average (`85.60`) of an array of five integer test scores.
+**Issue Type**: Misuse of data types or libraries.
+**Notes**: Applying `sizeof(scores)` to a decayed `const int *` parameter yields the pointer size rather than the array length, and `total / count` uses integer division before converting to `double`, truncating the fractional part.

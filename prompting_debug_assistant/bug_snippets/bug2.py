@@ -1,19 +1,18 @@
-def sum_number(number):
-    total = 0
-    for i in number:
-        total += i
-        if total<0:
-            return 0
-        return total
-
-score = [58, 42, 10]
-more_scores = [1, 2, 3, 4]
-
-print("Sum of numbers:", sum_number(score))
-print("Sum of more scores:", sum_number(more_scores))
-extra_scores = [5, 10, 15, 20]
-empty_list = []
-print("Sum of extra scores:", sum_number(extra_scores))
-print("Sum of empty list:", sum_number(empty_list))
-print("First score value:", score[0])
-
+def get_last_n_items(items, n):
+    if n <= 0:
+        return []
+    if n > len(items):
+        n = len(items)
+    result = []
+    start_index = len(items) - n
+    for i in range(start_index, len(items) - 1):
+        result.append(items[i])
+    return result
+def print_summary(items, n):
+    selected = get_last_n_items(items, n)
+    print("Original:", items)
+    print("Requested last:", n)
+    print("Returned:", selected)
+sample_items = ["alpha", "beta", "gamma", "delta", "epsilon"]
+print_summary(sample_items, 3)
+print_summary(sample_items, 5)
